@@ -1,0 +1,21 @@
+{
+  "name": "flare-auth-example",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-06",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flare-auth-example",
+      "database_id": "REPLACE_WITH_YOUR_D1_ID"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "REPLACE_WITH_YOUR_KV_ID"
+    }
+  ],
+  "vars": {
+    "AUTH_SECRET": "dev-only-secret-change-me-in-production"
+  }
+}

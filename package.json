@@ -1,0 +1,64 @@
+{
+  "name": "flare-auth",
+  "version": "0.1.0",
+  "description": "Cloudflare-native authentication for Workers. D1 + KV, zero dependencies, WebCrypto only.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ranbir Singh (https://github.com/AndroidPoet)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndroidPoet/flare-auth.git"
+  },
+  "homepage": "https://github.com/AndroidPoet/flare-auth#readme",
+  "bugs": "https://github.com/AndroidPoet/flare-auth/issues",
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "auth",
+    "authentication",
+    "d1",
+    "kv",
+    "oauth",
+    "session",
+    "hono"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./hono": {
+      "types": "./dist/hono.d.ts",
+      "default": "./dist/hono.js"
+    },
+    "./schema.sql": "./schema.sql"
+  },
+  "files": [
+    "dist",
+    "schema.sql"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "peerDependencies": {
+    "hono": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "hono": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.8.19",
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "hono": "^4.8.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "~3.2.4"
+  }
+}
